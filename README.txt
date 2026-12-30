@@ -46,9 +46,10 @@ only be required for machine translation.
 LAUNCHING ON MACOS
 ------------------
 Requires macOS 13.5 or later and a Mac with Apple Silicon or Intel. In a
-release kit Node.js installation is not required: both official Node.js
-26.13.1 runtimes are already bundled — app\runtime\mac-arm64\node and
-app\runtime\mac-x64\node.
+release kit Node.js installation is not required: the Apple Silicon kit
+bundles app\runtime\mac-arm64\node, and the Intel kit bundles
+app\runtime\mac-x64\node (both official Node.js 26.13.1). Download the kit
+matching your Mac.
 
 To move the kit, take the entire UNK-editor folder and archive it. There are
 no ready-made copies or separate archives inside the kit. The editor folder
@@ -59,7 +60,7 @@ A ZIP created in Windows Explorer may not preserve Unix execute permissions.
 If after extracting on Mac START-EDITOR.app does not open or Terminal says
 “permission denied”, run once in Terminal:
   cd "/full/path/to/UNK-editor"
-  chmod +x START-EDITOR.app/Contents/MacOS/START-EDITOR app/launchers/mac/START-EDITOR.command app/runtime/mac-arm64/node app/runtime/mac-x64/node
+  chmod +x START-EDITOR.app/Contents/MacOS/START-EDITOR app/launchers/mac/START-EDITOR.command app/runtime/mac-*/node
 
 1. Extract your archive on the Mac.
 2. Move the entire UNK-editor folder to Documents or Desktop.
@@ -113,7 +114,7 @@ WHAT IS INSIDE app\
   CONNECT-AGENT.cmd      connect an AI agent (unchanged)
   AGENT.md               instructions for the AI agent
   VERSION.txt            version and build parameters
-  runtime\               bundled Node.js: Windows, macOS arm64, macOS x64
+  runtime\               Node.js 26.13.1 bundled in release kits (matching architecture)
   tools\                 bridge, background supervisor, MCP, CLI, builders and launcher sources
   launchers\mac\         alternative terminal launch for macOS
   site\                  editor sources and ready-made site shells
@@ -304,8 +305,9 @@ PDF-файлы собираются вместе в папках, листах �
 ЗАПУСК В MACOS
 ---------------
 Нужны macOS 13.5 или новее и Mac с Apple Silicon либо Intel. В готовом
-комплекте установка Node.js не требуется: в нём уже оба официальных рантайма
-Node.js 26.13.1 — app\runtime\mac-arm64\node и app\runtime\mac-x64\node.
+комплекте установка Node.js не требуется: сборка для Apple Silicon содержит
+app\runtime\mac-arm64\node, для Intel — app\runtime\mac-x64\node (официальный
+Node.js 26.13.1). Скачайте комплект для своей архитектуры.
 
 Для переноса возьмите всю папку UNK-editor целиком и заархивируйте её.
 Готовых копий и отдельных архивов внутри комплекта нет. В папке редактора
@@ -316,7 +318,7 @@ ZIP, собранный в Проводнике Windows, может не сох�
 Если после распаковки на Mac START-EDITOR.app не открывается или Терминал
 пишет «permission denied», выполните в Терминале один раз:
   cd "/полный/путь/к/UNK-editor"
-  chmod +x START-EDITOR.app/Contents/MacOS/START-EDITOR app/launchers/mac/START-EDITOR.command app/runtime/mac-arm64/node app/runtime/mac-x64/node
+  chmod +x START-EDITOR.app/Contents/MacOS/START-EDITOR app/launchers/mac/START-EDITOR.command app/runtime/mac-*/node
 
 1. Распакуйте свой архив на Mac.
 2. Перенесите всю папку UNK-editor в Документы или на Рабочий стол.
@@ -369,7 +371,7 @@ Releases. Подробности — в CONTRIBUTING.md и app\runtime\README.md
   CONNECT-AGENT.cmd      подключение ИИ-агента (не изменялся)
   AGENT.md               инструкция для ИИ-агента
   VERSION.txt            версия и параметры сборки
-  runtime\               встроенный Node.js: Windows, macOS arm64, macOS x64
+  runtime\               Node.js 26.13.1 в релизных комплектах (рантайм своей архитектуры)
   tools\                 мост, фоновый хранитель, MCP, CLI, сборщики и исходники лаунчеров
   launchers\mac\         терминальный запуск редактора на macOS
   site\                  исходники редактора и готовые оболочки для сайта

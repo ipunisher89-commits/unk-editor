@@ -43,7 +43,8 @@ Please run the tests before opening a pull request.
 
 `app/runtime` intentionally excludes the Node.js executables from Git. macOS
 binaries are over GitHub's 100 MB per-file limit. Ready-to-run kits with
-Node.js 26.13.1 are published as GitHub Release assets.
+Node.js 26.13.1 are published as GitHub Release assets. Each kit contains only
+the runtime for its target platform and architecture.
 
 Do not commit:
 
