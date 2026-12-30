@@ -39,6 +39,9 @@ npm test
 
 Please run the tests before opening a pull request.
 
+Maintainers and AI agents continuing this repository should start with
+[HANDOFF.md](HANDOFF.md) and [AGENTS.md](AGENTS.md).
+
 ## Runtimes and release archives
 
 `app/runtime` intentionally excludes the Node.js executables from Git. macOS

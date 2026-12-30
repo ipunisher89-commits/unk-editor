@@ -99,6 +99,9 @@ Build the site shells and standalone offline editor from the repository root:
 Run the portable editor tests:
   npm test
 
+For the maintainer and AI-agent handoff, release checklist and GitHub publishing
+instructions, see [HANDOFF.md](HANDOFF.md) and [AGENTS.md](AGENTS.md).
+
 The final site wrappers are build outputs of the shared editor codebase and are
 kept in app\site for convenience. The website backend is not part of this
 repository.
@@ -356,6 +359,9 @@ app/runtime/mac-arm64/node, на Intel — app/runtime/mac-x64/node. Если
 
 Запуск переносимых тестов редактора:
   npm test
+
+Памятка для следующего чата/сопровождающего, чек-лист релиза и публикация на
+GitHub — в [HANDOFF.md](HANDOFF.md) и [AGENTS.md](AGENTS.md).
 
 Готовые сайтовые оболочки — результат сборки общей кодовой базы редактора;
 они оставлены в app\site для удобства. Серверная часть сайта в этот репозиторий
