@@ -1,0 +1,24 @@
+# User projects and runtime working files
+/app/data/
+/app/tmp/
+/app/release/
+*.unk
+*.zip
+*.bak
+*.log
+
+# Secrets and local environment
+.env
+.env.*
+node_modules/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Bundled Node.js runtimes are published as GitHub Release assets,
+# not stored in the Git repository (macOS binaries exceed GitHub's 100 MB limit).
+/app/runtime/node.exe
+/app/runtime/mac-arm64/node
+/app/runtime/mac-x64/node

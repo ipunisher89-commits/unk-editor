@@ -1,0 +1,8 @@
+UNK editor agent kit 1.4.0 (full)
+Built: 2026-12-30T23:11:15.485Z
+Node runtime: bundled v26.13.1 (x64)
+macOS runtime: bundled v26.13.1 (arm64, x64; macOS 13.5+)
+macOS launcher: START-EDITOR.app 1.4.0
+Editor HTML bytes: 1561952
+MCP server: 1.4.0
+MCP tools: 45
