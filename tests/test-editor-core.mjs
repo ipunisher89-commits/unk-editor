@@ -349,6 +349,23 @@ assert.equal(deletionBlock.layout, "single");
 assert.equal(deletionSheet.translations.en.captions[deletionBlock.id + ":0"], "Second photo caption");
 assert.equal(deletionSheet.translations.en.captions[deletionBlock.id + ":1"], undefined);
 
+const removalProject = M.createProject({ template: "case" });
+T.apply(removalProject, "case");
+const removalFolder = M.addSection(removalProject, "book", "Удаляемая папка");
+const removalSheet = M.addSheet(removalProject, removalFolder.id, "Удаляемый лист");
+const removalProtocol = M.addProtocolSheet(removalProject, removalFolder.id, "Удаляемый протокол");
+const removalRootSheet = M.addSheet(removalProject, null, "Корневой лист");
+const removedSheet = M.removeNode(removalProject, removalSheet.id);
+assert.equal(removedSheet.parent, removalFolder);
+assert.equal(M.findNode(removalProject, removalSheet.id), null);
+assert.equal(removalFolder.children.includes(removalSheet), false);
+assert.equal(removalFolder.children.includes(removalProtocol), true);
+const removedFolder = M.removeNode(removalProject, removalFolder.id);
+assert.equal(removedFolder.root, true);
+assert.equal(M.findNode(removalProject, removalProtocol.id), null);
+assert.ok(M.findNode(removalProject, removalRootSheet.id));
+assert.equal(M.removeNode(removalProject, "missing_node"), null);
+
 const emptyReport = V.check(blankProject);
 assert.equal(emptyReport.blocking.some((item) => item.code === "noGeneral"), true);
 assert.equal(emptyReport.warnings.some((item) => item.code === "noAuthor"), true);
@@ -627,14 +644,14 @@ assert.equal(
 );
 
 // Версия редактора и лист «Протокол».
-assert.equal(M.EDITOR_VERSION, "1.4.0");
+assert.equal(M.EDITOR_VERSION, "1.4.1");
 const versionedProject = M.createProject({ template: "blank" });
-assert.equal(versionedProject.minEditorVersion, "1.4.0");
+assert.equal(versionedProject.minEditorVersion, "1.4.1");
 assert.equal(M.isProjectVersionLocked(versionedProject), false);
 const olderProject = M.normalizeProject({ title: "Старый", template: "blank", nodes: [] });
 assert.equal(olderProject.minEditorVersion, "1.0.0");
 assert.equal(M.stampProjectVersion(olderProject), true);
-assert.equal(olderProject.minEditorVersion, "1.4.0");
+assert.equal(olderProject.minEditorVersion, "1.4.1");
 assert.equal(M.stampProjectVersion(olderProject), false);
 const futureProject = M.normalizeProject({ title: "Будущий", template: "blank", minEditorVersion: "1.5.0", nodes: [] });
 assert.equal(M.isProjectVersionLocked(futureProject), true);

@@ -8,8 +8,8 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("UNK-editor")]
 [assembly: AssemblyDescription("Запуск офлайн-редактора UNK")]
 [assembly: AssemblyProduct("UNK-editor")]
-[assembly: AssemblyVersion("1.4.0.0")]
-[assembly: AssemblyFileVersion("1.4.0.0")]
+[assembly: AssemblyVersion("1.4.1.0")]
+[assembly: AssemblyFileVersion("1.4.1.0")]
 
 namespace UnkEditorLauncher
 {

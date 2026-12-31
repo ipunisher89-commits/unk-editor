@@ -1554,33 +1554,120 @@
     releaseFileUrls(project.id, [file.id].concat((file.variants || []).map((item) => item.id)));
   }
 
-  function removeStorageSection(project, section) {
-    if (!project || !section || section.kind !== "storage") return;
-    const name = displayTitle(section.title) || L("Без названия");
-    if (!global.confirm(L("Удалить хранилище «{name}»? Его содержимое будет удалено из проекта.", { name }))) return;
-    const index = (project.nodes || []).indexOf(section);
-    if (index < 0) return;
-    const ids = (section.files || []).reduce((all, file) =>
-      all.concat([file.id], file.displayId ? [file.displayId] : [], (file.variants || []).map((item) => item.id)), []);
-    recordUndo(project, null);
-    project.nodes.splice(index, 1);
-    const selection = S.selection.get(project.id);
-    if (selection && selection.id === section.id) S.selection.set(project.id, { type: "project", id: project.id });
-    const collapsed = S.collapsed.get(project.id);
-    if (collapsed) collapsed.delete(section.id);
-    if (S.sectionViews) S.sectionViews.delete(section.id);
-    if (S.sectionQueries) S.sectionQueries.delete(section.id);
-    addLog(project, L("удалено хранилище"), name);
-    markDirty(project);
-    releaseFileUrls(project.id, ids);
-    renderAll();
+  function nodeRemovalKind(node) {
+    if (!node) return "";
+    if (node.type === "sheet") return "sheet";
+    if (node.type !== "section") return "";
+    return node.kind === "storage" ? "storage" : "folder";
   }
 
-  function sectionRemoveButton(project, section) {
-    const remove = button("section-remove", "", L("Удалить хранилище"));
+  function nodeRemovalLabel(kind) {
+    if (kind === "sheet") return L("Удалить лист");
+    if (kind === "storage") return L("Удалить хранилище");
+    return L("Удалить папку");
+  }
+
+  function nodeRemovalConfirmation(kind, name) {
+    if (kind === "sheet") {
+      return L("Удалить лист «{name}»? Его содержимое будет удалено из проекта.", { name });
+    }
+    if (kind === "storage") {
+      return L("Удалить хранилище «{name}»? Его содержимое будет удалено из проекта.", { name });
+    }
+    return L("Удалить папку «{name}»? Всё её содержимое будет удалено из проекта.", { name });
+  }
+
+  // После удаления узла освобождаем только URL-кэш. Сами файлы остаются
+  // в хранилище проекта и восстанавливаются вместе с отменой действия.
+  function collectNodeFileIds(node) {
+    const ids = new Set();
+    const visit = (value) => {
+      if (!value || typeof value !== "object") return;
+      if (Array.isArray(value)) {
+        for (const item of value) visit(item);
+        return;
+      }
+      if (typeof value.fileId === "string" && value.fileId) ids.add(value.fileId);
+      if (typeof value.portraitFileId === "string" && value.portraitFileId) ids.add(value.portraitFileId);
+      if (typeof value.scanFileId === "string" && value.scanFileId) ids.add(value.scanFileId);
+      if (typeof value.displayId === "string" && value.displayId) ids.add(value.displayId);
+      for (const variant of (value.variants || [])) {
+        if (variant && typeof variant.id === "string" && variant.id) ids.add(variant.id);
+      }
+      for (const file of (value.files || [])) {
+        if (!file) continue;
+        if (typeof file.id === "string" && file.id) ids.add(file.id);
+        if (typeof file.displayId === "string" && file.displayId) ids.add(file.displayId);
+        for (const variant of (file.variants || [])) {
+          if (variant && typeof variant.id === "string" && variant.id) ids.add(variant.id);
+        }
+      }
+      for (const [key, child] of Object.entries(value)) {
+        if (key === "files" || key === "variants") continue;
+        if (child && typeof child === "object") visit(child);
+      }
+    };
+    visit(node);
+    return Array.from(ids);
+  }
+
+  function forgetRemovedNodeViewState(project, node) {
+    const sections = [];
+    const sheets = [];
+    const walk = (item) => {
+      if (!item) return;
+      if (item.type === "sheet") sheets.push(item.id);
+      if (item.type === "section") {
+        sections.push(item.id);
+        for (const child of (item.children || [])) walk(child);
+      }
+    };
+    walk(node);
+    const collapsed = S.collapsed.get(project.id);
+    if (collapsed) for (const id of sections) collapsed.delete(id);
+    if (S.sectionViews) for (const id of sections) S.sectionViews.delete(id);
+    if (S.sectionQueries) for (const id of sections) S.sectionQueries.delete(id);
+    if (S.protocolPage) for (const id of sheets) S.protocolPage.delete(id);
+  }
+
+  function removeProjectNode(project, node) {
+    if (!project || !node || isReadOnly(project)) return false;
+    const kind = nodeRemovalKind(node);
+    if (!kind) return false;
+    const found = M.findNode(project, node.id);
+    if (!found || found.node !== node) return false;
+    const name = displayTitle(found.node.title) || L("Без названия");
+    if (!global.confirm(nodeRemovalConfirmation(kind, name))) return false;
+    const fileIds = collectNodeFileIds(found.node);
+    recordUndo(project, null);
+    if (!M.removeNode(project, found.node.id)) return false;
+    const selection = S.selection.get(project.id);
+    if (selection && !selectionIsValid(project, selection)) {
+      S.selection.set(project.id, found.parent
+        ? { type: "section", id: found.parent.id }
+        : { type: "project", id: project.id });
+    }
+    forgetRemovedNodeViewState(project, found.node);
+    addLog(project, L(kind === "sheet" ? "удалён лист" : kind === "storage" ? "удалено хранилище" : "удалена папка"), name);
+    markDirty(project);
+    releaseFileUrls(project.id, fileIds);
+    renderAll();
+    return true;
+  }
+
+  function nodeRemoveButton(project, node) {
+    const kind = nodeRemovalKind(node);
+    if (!kind) return null;
+    const label = nodeRemovalLabel(kind);
+    const remove = button("section-remove", "", label);
     remove.innerHTML = I.svg("trash");
-    remove.setAttribute("aria-label", L("Удалить хранилище"));
-    remove.addEventListener("click", () => removeStorageSection(project, section));
+    remove.setAttribute("aria-label", label);
+    remove.title = label;
+    remove.dataset.removeNode = node.id;
+    remove.addEventListener("click", (event) => {
+      event.stopPropagation();
+      removeProjectNode(project, node);
+    });
     return remove;
   }
 
@@ -3498,13 +3585,25 @@
     if (created && selection.type === "sheet") {
       const found = M.findNode(project, selection.id);
       const kind = found && found.node ? found.node.kind : "";
+      let actions = null;
+      const toolbarActions = () => {
+        if (!actions) {
+          actions = el("div", "pane-toolbar__actions");
+          toolbar.appendChild(actions);
+        }
+        return actions;
+      };
       if (found && found.node.type === "sheet" &&
           !["card", "biography", "protocol", "document"].includes(kind)) {
         const print = button("btn pane-icon-btn pane-print-btn", "", L("Печать"));
         print.innerHTML = I.svg("print");
         print.setAttribute("aria-label", L("Печать"));
         print.addEventListener("click", () => printPlainSheet(project, found.node, found.parent));
-        toolbar.appendChild(print);
+        toolbarActions().appendChild(print);
+      }
+      if (found && found.node.type === "sheet" && !isReadOnly(project)) {
+        const remove = nodeRemoveButton(project, found.node);
+        if (remove) toolbarActions().appendChild(remove);
       }
     }
   }
@@ -3829,7 +3928,7 @@
         body.appendChild(el("p", "pane-hint", emptyFilesHint(cfg.id)));
       }
     }
-    if (!readOnly) tools.appendChild(sectionRemoveButton(project, section));
+    if (!readOnly) tools.appendChild(nodeRemoveButton(project, section));
     tools.append(
       sectionSearchInput(section, drawFiles),
       sectionViewSwitch(section, mode, L("Плитка") + " / " + L("Таблица"))
@@ -4689,7 +4788,7 @@
       }
       if (filtered.length) body.appendChild(renderBookTiles(project, filtered));
     }
-    if (!readOnly && isStorage) tools.appendChild(sectionRemoveButton(project, section));
+    if (!readOnly) tools.appendChild(nodeRemoveButton(project, section));
     tools.append(
       sectionSearchInput(section, drawSheets),
       sectionViewSwitch(section, mode, L(isStorage ? "Вид содержимого хранилища" : "Вид содержимого папки"))
@@ -5850,6 +5949,7 @@
     const addForm = button("btn btn--small", L("+ Бланк"));
     addForm.addEventListener("click", () => openFormPicker(project, sheet));
     actions.appendChild(addForm);
+    const headActions = el("div", "pane-toolbar__actions");
     if (page) {
       const missingPage = M.protocolPageMissing(page);
       if (!missingPage) {
@@ -5872,8 +5972,10 @@
       print.innerHTML = I.svg("print");
       print.setAttribute("aria-label", L("Печать"));
       print.addEventListener("click", () => printProtocolSheet(project, sheet, S.uiLang));
-      bar.appendChild(print);
+      headActions.appendChild(print);
     }
+    headActions.appendChild(nodeRemoveButton(project, sheet));
+    bar.appendChild(headActions);
     bar.appendChild(actions);
     pane.appendChild(bar);
 
@@ -6209,6 +6311,7 @@
     const translate = button("btn btn--small", L("Перевести лист"));
     translate.addEventListener("click", () => openSheetTranslateModal(project, sheet));
     actions.appendChild(translate);
+    const headActions = el("div", "pane-toolbar__actions");
     if (page) {
       const missingPage = pageIsMissing(page);
       if (!missingPage) {
@@ -6222,8 +6325,10 @@
       print.innerHTML = I.svg("print");
       print.setAttribute("aria-label", L("Печать"));
       print.addEventListener("click", () => printProtocolSheet(project, sheet, S.uiLang));
-      bar.appendChild(print);
+      headActions.appendChild(print);
     }
+    headActions.appendChild(nodeRemoveButton(project, sheet));
+    bar.appendChild(headActions);
     bar.appendChild(actions);
     pane.appendChild(bar);
 
@@ -8288,8 +8393,7 @@
       if (!found || found.node.type !== "section") throw new Error("Раздел не найден.");
       const ids = (found.node.files || []).reduce((all, file) => all.concat([file.id], file.displayId ? [file.displayId] : [], (file.variants || []).map((v) => v.id)), []);
       const result = agentCommit(p, who, "удалён раздел агентом", found.node.title || "", () => {
-        const index = p.nodes.indexOf(found.node);
-        if (index >= 0) p.nodes.splice(index, 1);
+        if (!M.removeNode(p, found.node.id)) throw new Error("Раздел не найден.");
         if (S.selection.get(p.id) && S.selection.get(p.id).id === found.node.id) S.selection.set(p.id, { type: "project", id: p.id });
         return { id: found.node.id, title: found.node.title };
       });
@@ -8614,11 +8718,8 @@
       const p = activeProject();
       if (!p) throw new Error(L("Нет активного проекта."));
       const sheet = agentSheet(p, a.sheetId || a.id);
-      const found = M.findNode(p, sheet.id);
       return agentCommit(p, who, "удалён лист агентом", sheet.title || "", () => {
-        const list = found && found.parent ? found.parent.children : p.nodes;
-        const index = Array.isArray(list) ? list.indexOf(sheet) : -1;
-        if (index >= 0) list.splice(index, 1);
+        if (!M.removeNode(p, sheet.id)) throw new Error("Лист не найден.");
         if (S.selection.get(p.id) && S.selection.get(p.id).id === sheet.id) S.selection.set(p.id, { type: "project", id: p.id });
         return { sheetId: sheet.id, title: sheet.title };
       });

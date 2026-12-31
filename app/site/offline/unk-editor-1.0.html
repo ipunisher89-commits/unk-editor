@@ -2359,6 +2359,12 @@ textarea.translate-field__input {
   flex: 0 0 auto;
 }
 .pane-toolbar__left > .book-count { padding-top: 0; }
+.pane-toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
 .pane-toolbar__divider {
   flex: 0 0 1px;
   width: 1px;
@@ -3098,7 +3104,7 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
 .protocol-toolbar--read > .btn { grid-column: 3; justify-self: end; }
 .protocol-toolbar--edit { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: 36px auto; row-gap: 18px; margin-bottom: 10px; }
 .protocol-toolbar--edit > .protocol-nav { grid-column: 2; grid-row: 1; justify-self: center; }
-.protocol-toolbar--edit > .protocol-print-btn { grid-column: 3; grid-row: 1; justify-self: end; }
+.protocol-toolbar--edit > .pane-toolbar__actions { grid-column: 3; grid-row: 1; justify-self: end; }
 .protocol-toolbar--edit > .protocol-actions { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
 .protocol-nav,
 .protocol-actions {
@@ -3620,9 +3626,9 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
   .protocol-toolbar--edit > .pane-toolbar__left,
   .protocol-toolbar--edit > .protocol-nav,
   .protocol-toolbar--edit > .protocol-actions,
-  .protocol-toolbar--edit > .protocol-print-btn { grid-column: 1; grid-row: auto; }
+  .protocol-toolbar--edit > .pane-toolbar__actions { grid-column: 1; grid-row: auto; }
   .protocol-toolbar--edit > .protocol-actions,
-  .protocol-toolbar--edit > .protocol-print-btn { justify-self: end; }
+  .protocol-toolbar--edit > .pane-toolbar__actions { justify-self: end; }
 }
 @media (prefers-reduced-motion: reduce) {
   .protocol-page, .protocol-toolbar { scroll-behavior: auto; }
@@ -4455,6 +4461,12 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
     "Удалить хранилище": "Delete storage",
     "Удалить хранилище «{name}»? Его содержимое будет удалено из проекта.": "Delete the “{name}” storage? Its contents will be removed from the project.",
     "удалено хранилище": "storage deleted",
+    "Удалить папку": "Delete folder",
+    "Удалить папку «{name}»? Всё её содержимое будет удалено из проекта.": "Delete the “{name}” folder? All its contents will be removed from the project.",
+    "Удалить лист": "Delete sheet",
+    "Удалить лист «{name}»? Его содержимое будет удалено из проекта.": "Delete the “{name}” sheet? Its contents will be removed from the project.",
+    "удалена папка": "folder deleted",
+    "удалён лист": "sheet deleted",
     "Как устроена биография?": "How is a biography organized?",
     "Как устроены протокол и документ?": "How are a protocol and a document organized?",
     "В протоколе и документе слева показан скан, справа — текст. Страницы переключаются стрелками. Протокол занимает один лист; у документа может быть несколько страниц.": "In the protocol and document, the scan is on the left and the text on the right. Pages are switched with the arrows. A protocol occupies one sheet; a document can have several pages.",
@@ -5128,6 +5140,12 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
     "Удалить хранилище": "Speicher löschen",
     "Удалить хранилище «{name}»? Его содержимое будет удалено из проекта.": "Den Speicher „{name}“ löschen? Sein Inhalt wird aus dem Projekt entfernt.",
     "удалено хранилище": "Speicher gelöscht",
+    "Удалить папку": "Ordner löschen",
+    "Удалить папку «{name}»? Всё её содержимое будет удалено из проекта.": "Den Ordner „{name}“ löschen? Sein gesamter Inhalt wird aus dem Projekt entfernt.",
+    "Удалить лист": "Blatt löschen",
+    "Удалить лист «{name}»? Его содержимое будет удалено из проекта.": "Das Blatt „{name}“ löschen? Sein Inhalt wird aus dem Projekt entfernt.",
+    "удалена папка": "Ordner gelöscht",
+    "удалён лист": "Blatt gelöscht",
     "Как устроена биография?": "Wie ist eine Biografie aufgebaut?",
     "Как устроены протокол и документ?": "Wie sind Protokoll und Dokument aufgebaut?",
     "В протоколе и документе слева показан скан, справа — текст. Страницы переключаются стрелками. Протокол занимает один лист; у документа может быть несколько страниц.": "In Protokoll und Dokument steht links der Scan und rechts der Text. Die Seiten werden mit den Pfeilen gewechselt. Ein Protokoll belegt ein Blatt; ein Dokument kann mehrere Seiten haben.",
@@ -5801,6 +5819,12 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
     "Удалить хранилище": "Eliminar almacén",
     "Удалить хранилище «{name}»? Его содержимое будет удалено из проекта.": "¿Eliminar el almacén «{name}»? Su contenido se eliminará del proyecto.",
     "удалено хранилище": "almacén eliminado",
+    "Удалить папку": "Eliminar carpeta",
+    "Удалить папку «{name}»? Всё её содержимое будет удалено из проекта.": "¿Eliminar la carpeta «{name}»? Todo su contenido se eliminará del proyecto.",
+    "Удалить лист": "Eliminar hoja",
+    "Удалить лист «{name}»? Его содержимое будет удалено из проекта.": "¿Eliminar la hoja «{name}»? Su contenido se eliminará del proyecto.",
+    "удалена папка": "carpeta eliminada",
+    "удалён лист": "hoja eliminada",
     "Как устроена биография?": "¿Cómo está organizada una biografía?",
     "Как устроены протокол и документ?": "¿Cómo están organizados un acta y un documento?",
     "В протоколе и документе слева показан скан, справа — текст. Страницы переключаются стрелками. Протокол занимает один лист; у документа может быть несколько страниц.": "En el acta y el documento, el escaneo está a la izquierda y el texto a la derecha. Las páginas se cambian con las flechas. El acta ocupa una hoja; el documento puede tener varias páginas.",
@@ -6474,6 +6498,12 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
     "Удалить хранилище": "Eliminar armazenamento",
     "Удалить хранилище «{name}»? Его содержимое будет удалено из проекта.": "Eliminar o armazenamento «{name}»? O seu conteúdo será removido do projeto.",
     "удалено хранилище": "armazenamento eliminado",
+    "Удалить папку": "Excluir pasta",
+    "Удалить папку «{name}»? Всё её содержимое будет удалено из проекта.": "Excluir a pasta «{name}»? Todo o seu conteúdo será removido do projeto.",
+    "Удалить лист": "Excluir folha",
+    "Удалить лист «{name}»? Его содержимое будет удалено из проекта.": "Excluir a folha «{name}»? O seu conteúdo será removido do projeto.",
+    "удалена папка": "pasta excluída",
+    "удалён лист": "folha excluída",
     "Как устроена биография?": "Como está organizada uma biografia?",
     "Как устроены протокол и документ?": "Como estão organizados uma ata e um documento?",
     "В протоколе и документе слева показан скан, справа — текст. Страницы переключаются стрелками. Протокол занимает один лист; у документа может быть несколько страниц.": "Na ata e no documento, a digitalização fica à esquerda e o texto à direita. As páginas são alternadas com as setas. A ata ocupa uma folha; o documento pode ter várias páginas.",
@@ -7147,6 +7177,12 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
     "Удалить хранилище": "Supprimer le stockage",
     "Удалить хранилище «{name}»? Его содержимое будет удалено из проекта.": "Supprimer le stockage « {name} » ? Son contenu sera retiré du projet.",
     "удалено хранилище": "stockage supprimé",
+    "Удалить папку": "Supprimer le dossier",
+    "Удалить папку «{name}»? Всё её содержимое будет удалено из проекта.": "Supprimer le dossier « {name} » ? Tout son contenu sera retiré du projet.",
+    "Удалить лист": "Supprimer la feuille",
+    "Удалить лист «{name}»? Его содержимое будет удалено из проекта.": "Supprimer la feuille « {name} » ? Son contenu sera retiré du projet.",
+    "удалена папка": "dossier supprimé",
+    "удалён лист": "feuille supprimée",
     "Как устроена биография?": "Comment une biographie est-elle organisée ?",
     "Как устроены протокол и документ?": "Comment un procès-verbal et un document sont-ils organisés ?",
     "В протоколе и документе слева показан скан, справа — текст. Страницы переключаются стрелками. Протокол занимает один лист; у документа может быть несколько страниц.": "Dans le procès-verbal et le document, le scan est à gauche et le texte à droite. Les pages se changent avec les flèches. Le procès-verbal occupe une feuille ; le document peut comporter plusieurs pages.",
@@ -7820,6 +7856,12 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
     "Удалить хранилище": "ストレージを削除",
     "Удалить хранилище «{name}»? Его содержимое будет удалено из проекта.": "ストレージ「{name}」を削除しますか？その内容はプロジェクトから削除されます。",
     "удалено хранилище": "ストレージを削除しました",
+    "Удалить папку": "フォルダーを削除",
+    "Удалить папку «{name}»? Всё её содержимое будет удалено из проекта.": "フォルダー「{name}」を削除しますか？内容もすべてプロジェクトから削除されます。",
+    "Удалить лист": "ページを削除",
+    "Удалить лист «{name}»? Его содержимое будет удалено из проекта.": "ページ「{name}」を削除しますか？その内容はプロジェクトから削除されます。",
+    "удалена папка": "フォルダーを削除しました",
+    "удалён лист": "ページを削除しました",
     "Как устроена биография?": "経歴はどのように構成されていますか？",
     "Как устроены протокол и документ?": "調書と文書はどのように構成されていますか？",
     "В протоколе и документе слева показан скан, справа — текст. Страницы переключаются стрелками. Протокол занимает один лист; у документа может быть несколько страниц.": "調書と文書では、左側にスキャン、右側にテキストが表示されます。ページは矢印で切り替えます。調書は1枚のシートで、文書は複数ページにできます。",
@@ -8493,6 +8535,12 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
     "Удалить хранилище": "删除存储",
     "Удалить хранилище «{name}»? Его содержимое будет удалено из проекта.": "删除存储“{name}”？其中的内容将从项目中移除。",
     "удалено хранилище": "存储已删除",
+    "Удалить папку": "删除文件夹",
+    "Удалить папку «{name}»? Всё её содержимое будет удалено из проекта.": "删除文件夹“{name}”？其中的所有内容都将从项目中移除。",
+    "Удалить лист": "删除工作表",
+    "Удалить лист «{name}»? Его содержимое будет удалено из проекта.": "删除工作表“{name}”？其中的内容将从项目中移除。",
+    "удалена папка": "文件夹已删除",
+    "удалён лист": "工作表已删除",
     "Как устроена биография?": "传记是如何组织的？",
     "Как устроены протокол и документ?": "笔录和文档是如何组织的？",
     "В протоколе и документе слева показан скан, справа — текст. Страницы переключаются стрелками. Протокол занимает один лист; у документа может быть несколько страниц.": "在笔录和文档中，左侧是扫描件，右侧是文本。使用箭头切换页面。笔录占用一张工作表，文档可以有多个页面。",
@@ -9166,6 +9214,12 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
     "Удалить хранилище": "حذف المخزن",
     "Удалить хранилище «{name}»? Его содержимое будет удалено из проекта.": "حذف المخزن «{name}»؟ ستتم إزالة محتوياته من المشروع.",
     "удалено хранилище": "تم حذف المخزن",
+    "Удалить папку": "حذف المجلد",
+    "Удалить папку «{name}»? Всё её содержимое будет удалено из проекта.": "حذف المجلد «{name}»؟ ستتم إزالة جميع محتوياته من المشروع.",
+    "Удалить лист": "حذف الورقة",
+    "Удалить лист «{name}»? Его содержимое будет удалено из проекта.": "حذف الورقة «{name}»؟ ستتم إزالة محتواها من المشروع.",
+    "удалена папка": "تم حذف المجلد",
+    "удалён лист": "تم حذف الورقة",
     "Как устроена биография?": "كيف تُنظَّم السيرة؟",
     "Как устроены протокол и документ?": "كيف يُنظَّم المحضر والمستند؟",
     "В протоколе и документе слева показан скан, справа — текст. Страницы переключаются стрелками. Протокол занимает один лист; у документа может быть несколько страниц.": "في المحضر والمستند، تظهر الصورة الممسوحة ضوئيًا على اليسار والنص على اليمين. يتم تبديل الصفحات بالأسهم. يشغل المحضر ورقة واحدة، ويمكن أن يحتوي المستند على عدة صفحات.",
@@ -9839,6 +9893,12 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
     "Удалить хранилище": "Depolamayı sil",
     "Удалить хранилище «{name}»? Его содержимое будет удалено из проекта.": "«{name}» depolama alanı silinsin mi? İçeriği projeden kaldırılacak.",
     "удалено хранилище": "depolama silindi",
+    "Удалить папку": "Klasörü sil",
+    "Удалить папку «{name}»? Всё её содержимое будет удалено из проекта.": "«{name}» klasörü silinsin mi? Tüm içeriği projeden kaldırılacak.",
+    "Удалить лист": "Sayfayı sil",
+    "Удалить лист «{name}»? Его содержимое будет удалено из проекта.": "«{name}» sayfası silinsin mi? İçeriği projeden kaldırılacak.",
+    "удалена папка": "klasör silindi",
+    "удалён лист": "sayfa silindi",
     "Как устроена биография?": "Biyografi nasıl yapılandırılmıştır?",
     "Как устроены протокол и документ?": "Tutanak ve belge nasıl yapılandırılmıştır?",
     "В протоколе и документе слева показан скан, справа — текст. Страницы переключаются стрелками. Протокол занимает один лист; у документа может быть несколько страниц.": "Tutanak ve belgede solda tarama, sağda metin görünür. Sayfalar oklarla değiştirilir. Tutanak bir sayfa kaplar; belgenin birden fazla sayfası olabilir.",
@@ -9958,7 +10018,7 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
   ];
 
   const TEMPLATE_IDS = ["blank", "case"];
-  const EDITOR_VERSION = "1.4.0";
+  const EDITOR_VERSION = "1.4.1";
   const BASELINE_EDITOR_VERSION = "1.0.0";
   const VERSION_RE = /^(\d+)\.(\d+)\.(\d+)$/;
   const BIO_TEXT_KEYS = ["role", "birthDate", "deathDate", "birthPlace", "height", "status", "summary", "earlyYears", "involvement", "laterLife", "uncertain", "portraitCaption"];
@@ -11049,6 +11109,17 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
     return null;
   }
 
+  function removeNode(project, id) {
+    const found = findNode(project, id);
+    if (!found) return null;
+    const list = found.parent ? found.parent.children : project.nodes;
+    if (!Array.isArray(list)) return null;
+    const index = list.indexOf(found.node);
+    if (index < 0) return null;
+    list.splice(index, 1);
+    return found;
+  }
+
   function findFile(project, fileId) {
     for (const node of (project.nodes || [])) {
       if (node.type !== "section") continue;
@@ -11801,6 +11872,7 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
     addBiographySheet,
     addCardSheet,
     findNode,
+    removeNode,
     findFile,
     removeFile,
     findPhotoFiles,
@@ -16192,33 +16264,120 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
     releaseFileUrls(project.id, [file.id].concat((file.variants || []).map((item) => item.id)));
   }
 
-  function removeStorageSection(project, section) {
-    if (!project || !section || section.kind !== "storage") return;
-    const name = displayTitle(section.title) || L("Без названия");
-    if (!global.confirm(L("Удалить хранилище «{name}»? Его содержимое будет удалено из проекта.", { name }))) return;
-    const index = (project.nodes || []).indexOf(section);
-    if (index < 0) return;
-    const ids = (section.files || []).reduce((all, file) =>
-      all.concat([file.id], file.displayId ? [file.displayId] : [], (file.variants || []).map((item) => item.id)), []);
-    recordUndo(project, null);
-    project.nodes.splice(index, 1);
-    const selection = S.selection.get(project.id);
-    if (selection && selection.id === section.id) S.selection.set(project.id, { type: "project", id: project.id });
-    const collapsed = S.collapsed.get(project.id);
-    if (collapsed) collapsed.delete(section.id);
-    if (S.sectionViews) S.sectionViews.delete(section.id);
-    if (S.sectionQueries) S.sectionQueries.delete(section.id);
-    addLog(project, L("удалено хранилище"), name);
-    markDirty(project);
-    releaseFileUrls(project.id, ids);
-    renderAll();
+  function nodeRemovalKind(node) {
+    if (!node) return "";
+    if (node.type === "sheet") return "sheet";
+    if (node.type !== "section") return "";
+    return node.kind === "storage" ? "storage" : "folder";
   }
 
-  function sectionRemoveButton(project, section) {
-    const remove = button("section-remove", "", L("Удалить хранилище"));
+  function nodeRemovalLabel(kind) {
+    if (kind === "sheet") return L("Удалить лист");
+    if (kind === "storage") return L("Удалить хранилище");
+    return L("Удалить папку");
+  }
+
+  function nodeRemovalConfirmation(kind, name) {
+    if (kind === "sheet") {
+      return L("Удалить лист «{name}»? Его содержимое будет удалено из проекта.", { name });
+    }
+    if (kind === "storage") {
+      return L("Удалить хранилище «{name}»? Его содержимое будет удалено из проекта.", { name });
+    }
+    return L("Удалить папку «{name}»? Всё её содержимое будет удалено из проекта.", { name });
+  }
+
+  // После удаления узла освобождаем только URL-кэш. Сами файлы остаются
+  // в хранилище проекта и восстанавливаются вместе с отменой действия.
+  function collectNodeFileIds(node) {
+    const ids = new Set();
+    const visit = (value) => {
+      if (!value || typeof value !== "object") return;
+      if (Array.isArray(value)) {
+        for (const item of value) visit(item);
+        return;
+      }
+      if (typeof value.fileId === "string" && value.fileId) ids.add(value.fileId);
+      if (typeof value.portraitFileId === "string" && value.portraitFileId) ids.add(value.portraitFileId);
+      if (typeof value.scanFileId === "string" && value.scanFileId) ids.add(value.scanFileId);
+      if (typeof value.displayId === "string" && value.displayId) ids.add(value.displayId);
+      for (const variant of (value.variants || [])) {
+        if (variant && typeof variant.id === "string" && variant.id) ids.add(variant.id);
+      }
+      for (const file of (value.files || [])) {
+        if (!file) continue;
+        if (typeof file.id === "string" && file.id) ids.add(file.id);
+        if (typeof file.displayId === "string" && file.displayId) ids.add(file.displayId);
+        for (const variant of (file.variants || [])) {
+          if (variant && typeof variant.id === "string" && variant.id) ids.add(variant.id);
+        }
+      }
+      for (const [key, child] of Object.entries(value)) {
+        if (key === "files" || key === "variants") continue;
+        if (child && typeof child === "object") visit(child);
+      }
+    };
+    visit(node);
+    return Array.from(ids);
+  }
+
+  function forgetRemovedNodeViewState(project, node) {
+    const sections = [];
+    const sheets = [];
+    const walk = (item) => {
+      if (!item) return;
+      if (item.type === "sheet") sheets.push(item.id);
+      if (item.type === "section") {
+        sections.push(item.id);
+        for (const child of (item.children || [])) walk(child);
+      }
+    };
+    walk(node);
+    const collapsed = S.collapsed.get(project.id);
+    if (collapsed) for (const id of sections) collapsed.delete(id);
+    if (S.sectionViews) for (const id of sections) S.sectionViews.delete(id);
+    if (S.sectionQueries) for (const id of sections) S.sectionQueries.delete(id);
+    if (S.protocolPage) for (const id of sheets) S.protocolPage.delete(id);
+  }
+
+  function removeProjectNode(project, node) {
+    if (!project || !node || isReadOnly(project)) return false;
+    const kind = nodeRemovalKind(node);
+    if (!kind) return false;
+    const found = M.findNode(project, node.id);
+    if (!found || found.node !== node) return false;
+    const name = displayTitle(found.node.title) || L("Без названия");
+    if (!global.confirm(nodeRemovalConfirmation(kind, name))) return false;
+    const fileIds = collectNodeFileIds(found.node);
+    recordUndo(project, null);
+    if (!M.removeNode(project, found.node.id)) return false;
+    const selection = S.selection.get(project.id);
+    if (selection && !selectionIsValid(project, selection)) {
+      S.selection.set(project.id, found.parent
+        ? { type: "section", id: found.parent.id }
+        : { type: "project", id: project.id });
+    }
+    forgetRemovedNodeViewState(project, found.node);
+    addLog(project, L(kind === "sheet" ? "удалён лист" : kind === "storage" ? "удалено хранилище" : "удалена папка"), name);
+    markDirty(project);
+    releaseFileUrls(project.id, fileIds);
+    renderAll();
+    return true;
+  }
+
+  function nodeRemoveButton(project, node) {
+    const kind = nodeRemovalKind(node);
+    if (!kind) return null;
+    const label = nodeRemovalLabel(kind);
+    const remove = button("section-remove", "", label);
     remove.innerHTML = I.svg("trash");
-    remove.setAttribute("aria-label", L("Удалить хранилище"));
-    remove.addEventListener("click", () => removeStorageSection(project, section));
+    remove.setAttribute("aria-label", label);
+    remove.title = label;
+    remove.dataset.removeNode = node.id;
+    remove.addEventListener("click", (event) => {
+      event.stopPropagation();
+      removeProjectNode(project, node);
+    });
     return remove;
   }
 
@@ -18120,13 +18279,25 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
     if (created && selection.type === "sheet") {
       const found = M.findNode(project, selection.id);
       const kind = found && found.node ? found.node.kind : "";
+      let actions = null;
+      const toolbarActions = () => {
+        if (!actions) {
+          actions = el("div", "pane-toolbar__actions");
+          toolbar.appendChild(actions);
+        }
+        return actions;
+      };
       if (found && found.node.type === "sheet" &&
           !["card", "biography", "protocol", "document"].includes(kind)) {
         const print = button("btn pane-icon-btn pane-print-btn", "", L("Печать"));
         print.innerHTML = I.svg("print");
         print.setAttribute("aria-label", L("Печать"));
         print.addEventListener("click", () => printPlainSheet(project, found.node, found.parent));
-        toolbar.appendChild(print);
+        toolbarActions().appendChild(print);
+      }
+      if (found && found.node.type === "sheet" && !isReadOnly(project)) {
+        const remove = nodeRemoveButton(project, found.node);
+        if (remove) toolbarActions().appendChild(remove);
       }
     }
   }
@@ -18451,7 +18622,7 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
         body.appendChild(el("p", "pane-hint", emptyFilesHint(cfg.id)));
       }
     }
-    if (!readOnly) tools.appendChild(sectionRemoveButton(project, section));
+    if (!readOnly) tools.appendChild(nodeRemoveButton(project, section));
     tools.append(
       sectionSearchInput(section, drawFiles),
       sectionViewSwitch(section, mode, L("Плитка") + " / " + L("Таблица"))
@@ -19269,7 +19440,7 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
       }
       if (filtered.length) body.appendChild(renderBookTiles(project, filtered));
     }
-    if (!readOnly && isStorage) tools.appendChild(sectionRemoveButton(project, section));
+    if (!readOnly) tools.appendChild(nodeRemoveButton(project, section));
     tools.append(
       sectionSearchInput(section, drawSheets),
       sectionViewSwitch(section, mode, L(isStorage ? "Вид содержимого хранилища" : "Вид содержимого папки"))
@@ -20430,6 +20601,7 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
     const addForm = button("btn btn--small", L("+ Бланк"));
     addForm.addEventListener("click", () => openFormPicker(project, sheet));
     actions.appendChild(addForm);
+    const headActions = el("div", "pane-toolbar__actions");
     if (page) {
       const missingPage = M.protocolPageMissing(page);
       if (!missingPage) {
@@ -20452,8 +20624,10 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
       print.innerHTML = I.svg("print");
       print.setAttribute("aria-label", L("Печать"));
       print.addEventListener("click", () => printProtocolSheet(project, sheet, S.uiLang));
-      bar.appendChild(print);
+      headActions.appendChild(print);
     }
+    headActions.appendChild(nodeRemoveButton(project, sheet));
+    bar.appendChild(headActions);
     bar.appendChild(actions);
     pane.appendChild(bar);
 
@@ -20789,6 +20963,7 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
     const translate = button("btn btn--small", L("Перевести лист"));
     translate.addEventListener("click", () => openSheetTranslateModal(project, sheet));
     actions.appendChild(translate);
+    const headActions = el("div", "pane-toolbar__actions");
     if (page) {
       const missingPage = pageIsMissing(page);
       if (!missingPage) {
@@ -20802,8 +20977,10 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
       print.innerHTML = I.svg("print");
       print.setAttribute("aria-label", L("Печать"));
       print.addEventListener("click", () => printProtocolSheet(project, sheet, S.uiLang));
-      bar.appendChild(print);
+      headActions.appendChild(print);
     }
+    headActions.appendChild(nodeRemoveButton(project, sheet));
+    bar.appendChild(headActions);
     bar.appendChild(actions);
     pane.appendChild(bar);
 
@@ -22682,8 +22859,7 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
       if (!found || found.node.type !== "section") throw new Error("Раздел не найден.");
       const ids = (found.node.files || []).reduce((all, file) => all.concat([file.id], file.displayId ? [file.displayId] : [], (file.variants || []).map((v) => v.id)), []);
       const result = agentCommit(p, who, "удалён раздел агентом", found.node.title || "", () => {
-        const index = p.nodes.indexOf(found.node);
-        if (index >= 0) p.nodes.splice(index, 1);
+        if (!M.removeNode(p, found.node.id)) throw new Error("Раздел не найден.");
         if (S.selection.get(p.id) && S.selection.get(p.id).id === found.node.id) S.selection.set(p.id, { type: "project", id: p.id });
         return { id: found.node.id, title: found.node.title };
       });
@@ -23008,11 +23184,8 @@ textarea.translate-field__input { text-align: left; text-justify: auto; }
       const p = activeProject();
       if (!p) throw new Error(L("Нет активного проекта."));
       const sheet = agentSheet(p, a.sheetId || a.id);
-      const found = M.findNode(p, sheet.id);
       return agentCommit(p, who, "удалён лист агентом", sheet.title || "", () => {
-        const list = found && found.parent ? found.parent.children : p.nodes;
-        const index = Array.isArray(list) ? list.indexOf(sheet) : -1;
-        if (index >= 0) list.splice(index, 1);
+        if (!M.removeNode(p, sheet.id)) throw new Error("Лист не найден.");
         if (S.selection.get(p.id) && S.selection.get(p.id).id === sheet.id) S.selection.set(p.id, { type: "project", id: p.id });
         return { sheetId: sheet.id, title: sheet.title };
       });

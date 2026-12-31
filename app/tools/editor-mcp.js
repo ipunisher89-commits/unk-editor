@@ -18,7 +18,7 @@ const client = require("./lib/bridge-client.js");
 
 let clientName = "MCP-клиент";
 let protocolVersion = "2024-11-05";
-let editorVersion = "1.4.0";
+let editorVersion = "1.4.1";
 try {
   const modelFile = path.join(__dirname, "..", "site", "assets", "editor", "core", "model.js");
   if (fs.existsSync(modelFile)) {

@@ -1,4 +1,4 @@
-UNK-editor 1.4.0 — local-first editor for cases and collections
+UNK-editor 1.4.1 — local-first editor for cases and collections
 ===============================================================
 
 WHAT IS UNK EDITOR
@@ -133,7 +133,7 @@ WHAT IS INSIDE app\
 ONE VERSION, ONE FORMAT
 -----------------------
 The offline editor for Windows and macOS and the site pages are built from
-one codebase and share one version — 1.4.0. The main project format is .unk.
+one codebase and share one version — 1.4.1. The main project format is .unk.
 Only the launchers and bundled Node.js differ between platforms; the editor
 sources are shared.
 
@@ -260,7 +260,7 @@ Third-party components and font licenses are listed in THIRD-PARTY-NOTICES.md.
 
 ====================================================================
 
-UNK-editor 1.4.0 — локальный редактор для дел и коллекций
+UNK-editor 1.4.1 — локальный редактор для дел и коллекций
 ========================================================
 
 ЧТО ТАКОЕ UNK EDITOR
@@ -393,7 +393,7 @@ Releases. Подробности — в CONTRIBUTING.md и app\runtime\README.md
 ОДНА ВЕРСИЯ, ОДИН ФОРМАТ
 ------------------------
 Офлайн-редактор для Windows и macOS и сайтовые страницы собираются из
-одной кодовой базы и имеют одну версию — 1.4.0. Основной формат
+одной кодовой базы и имеют одну версию — 1.4.1. Основной формат
 проекта — .unk. Для платформ отличаются только лаунчеры и встроенный
 Node.js; исходники редактора общие.
 

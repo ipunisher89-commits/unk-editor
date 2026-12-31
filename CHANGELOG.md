@@ -2,6 +2,18 @@
 
 All notable changes to UNK Editor are documented in this file.
 
+## [1.4.1] - 2026-12-31
+
+### Fixed
+
+- Added delete controls to folders, regular sheets, protocols, documents, cards
+  and biographies. The confirmation explains what will be removed; the action
+  is recorded in the journal, supports Undo, and returns to the parent folder
+  after a sheet is deleted.
+- Added a shared nested-node removal helper and updated the editor agent
+  operations to use it.
+- Added the new interface strings to all nine non-Russian dictionaries.
+
 ## [1.4.0] - 2026-12-31
 
 First public source release.

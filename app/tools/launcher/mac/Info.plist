@@ -19,9 +19,9 @@
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
-  <string>1.4.0</string>
+  <string>1.4.1</string>
   <key>CFBundleVersion</key>
-  <string>1.4.0</string>
+  <string>1.4.1</string>
   <key>LSApplicationCategoryType</key>
   <string>public.app-category.productivity</string>
   <key>LSMinimumSystemVersion</key>
@@ -31,6 +31,6 @@
   <key>NSHighResolutionCapable</key>
   <true/>
   <key>NSHumanReadableCopyright</key>
-  <string>UNK Editor 1.4.0</string>
+  <string>UNK Editor 1.4.1</string>
 </dict>
 </plist>

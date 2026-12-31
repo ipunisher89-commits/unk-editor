@@ -19,7 +19,7 @@
   ];
 
   const TEMPLATE_IDS = ["blank", "case"];
-  const EDITOR_VERSION = "1.4.0";
+  const EDITOR_VERSION = "1.4.1";
   const BASELINE_EDITOR_VERSION = "1.0.0";
   const VERSION_RE = /^(\d+)\.(\d+)\.(\d+)$/;
   const BIO_TEXT_KEYS = ["role", "birthDate", "deathDate", "birthPlace", "height", "status", "summary", "earlyYears", "involvement", "laterLife", "uncertain", "portraitCaption"];
@@ -1110,6 +1110,17 @@
     return null;
   }
 
+  function removeNode(project, id) {
+    const found = findNode(project, id);
+    if (!found) return null;
+    const list = found.parent ? found.parent.children : project.nodes;
+    if (!Array.isArray(list)) return null;
+    const index = list.indexOf(found.node);
+    if (index < 0) return null;
+    list.splice(index, 1);
+    return found;
+  }
+
   function findFile(project, fileId) {
     for (const node of (project.nodes || [])) {
       if (node.type !== "section") continue;
@@ -1862,6 +1873,7 @@
     addBiographySheet,
     addCardSheet,
     findNode,
+    removeNode,
     findFile,
     removeFile,
     findPhotoFiles,
